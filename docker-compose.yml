@@ -1,0 +1,56 @@
+
+services:
+  bot_commands:
+    build: ./bot_commands/.
+    restart: unless-stopped
+    volumes:
+      - ./.env:/app/.env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MONGO_URI=mongodb://mongokg:27017/kgames
+    networks:
+      - node-network
+
+  # dashboard:
+  #   build: ./dashboard
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ./.env:/app/.env
+  #   environment:
+  #     - PYTHONUNBUFFERED=1
+  #     - MONGO_URI=mongodb://mongokg:27017/kgames
+  #   networks:
+  #     - node-network
+
+  mongokg :
+    container_name: mongoKG
+    image: mongo:latest
+    ports:
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - dbdata6:/data/db
+    networks:
+      - node-network
+
+volumes:
+  dbdata6:
+
+networks:
+  node-network:
+    driver: bridge
+
+
+#   mongo:
+#     image: mongo:latest
+#     restart: unless-stopped
+#     environment:
+#       - MONGO_INITDB_ROOT_USERNAME=mongo_user
+#       - MONGO_INITDB_ROOT_PASSWORD=mongo_password
+#     ports:
+#       - "27017:27017"  # Optional: expose MongoDB port to host
+#     volumes:
+#       - mongo_data:/data/db
+
+# volumes:
+#   mongo_data:
+#     driver: local
