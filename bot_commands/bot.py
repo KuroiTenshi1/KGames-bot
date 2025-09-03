@@ -15,6 +15,10 @@ intents.guilds = True
 intents.guild_messages = True
 intents.guild_reactions = True
 intents.emojis_and_stickers = True
+intents.presences = True
+
+# scopes for activities
+
 # intents.message_content = True  # Commented out to avoid privileged intent error
 # NOTE: Without message_content intent, traditional text commands like !ping won't work.
 # Only slash commands like /ping will function properly.
